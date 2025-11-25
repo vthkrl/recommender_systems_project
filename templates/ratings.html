@@ -1,0 +1,13 @@
+
+{% extends "layout.html" %}
+{% block content %}
+<h3>Your Ratings</h3>
+<table class="table">
+  <thead><tr><th>Movie</th><th>Your rating</th></tr></thead>
+  <tbody>
+    {% for movie, rating in items %}
+    <tr><td>{{ movie.title }}</td><td>{{ rating.rating }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

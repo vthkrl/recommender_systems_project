@@ -1,0 +1,24 @@
+
+{% extends "layout.html" %}
+{% block content %}
+<h3>Welcome — quick onboarding</h3>
+<p>Rate a few movies you already watched (1-5). This helps the recommender get started.</p>
+<form id="onboard-form">
+  <div class="row">
+    {% for m in movies %}
+    <div class="col-md-3 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h6 class="card-title">{{ m.title }}</h6>
+          <select class="form-select rating-select" data-mid="{{ m.id }}">
+            <option value="0">Haven't seen</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <button type="button" class="btn btn-primary" onclick="submitOnboard()">Submit & Start Swiping</button>
+</form>
+{% endblock %}

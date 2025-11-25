@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+<div id="card-area" class="d-flex justify-content-center align-items-center" style="min-height:400px;">
+  <div id="movie-card" class="card" style="width:22rem; display:none;">
+    <img id="poster" src="" class="card-img-top" alt="poster">
+    <div class="card-body">
+      <h5 id="title"></h5>
+      <p id="genres" class="text-muted"></p>
+      <div id="rate-area" class="mb-2">
+        <label>Rate (if you've seen):</label>
+        <select id="rate-select" class="form-select w-25">
+          <option value="0">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+        <button class="btn btn-sm btn-outline-primary mt-2" id="rate-btn">Submit Rating</button>
+      </div>
+      <div class="d-flex justify-content-between">
+        <button class="btn btn-danger" id="not-int">Not interested</button>
+        <button class="btn btn-success" id="interested">Interested</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
